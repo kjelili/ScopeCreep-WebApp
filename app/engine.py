@@ -178,7 +178,7 @@ class AnthropicProvider:
         for _ in range(self.max_retries):
             try:
                 resp = self._client.messages.create(
-                    model=self.chat_model, max_tokens=1024, temperature=0.0,
+                    model=self.chat_model, max_tokens=1024,  # no temperature: current SDK/models reject it
                     system=system + "\nRespond with the JSON object only.",
                     messages=[{"role": "user", "content": user}])
                 meta = {"model": resp.model, "system_fingerprint": None,
